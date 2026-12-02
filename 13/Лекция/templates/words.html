@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<title>Мой сайт</title>
+</head>
+<body>
+<h1>Привет, {{ name }}!</h1>
+{% if show %}
+<ul>
+{% for word in words %}
+<li>{{ word }}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Пожелания скрыты.</p>
+{% endif %}
+</body>
+</html>

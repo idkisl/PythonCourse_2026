@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мой сайт</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+</head>
+<body>
+<main class="container py-4">
+<h1>Клуб программирования</h1>
+<p>Запишись на следующее занятие.</p>
+<form method="post" action="/register"><label>Имя <input class="form-control" name="name" maxlength="80" required></label> <button class="btn btn-primary">Записаться</button></form>
+<h2>Участники ({{ participants | length }})</h2>
+<ul>{% for name in participants %}<li>{{ name }}</li>{% else %}<li>Пока никого нет</li>{% endfor %}</ul>
+</main>
+</body>
+</html>
